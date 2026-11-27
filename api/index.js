@@ -24,7 +24,19 @@ const PUBLIC_ACTIONS = new Set([
   'testConnection',
   'checkDataVersion',
   'getChurchSettings',
-  'checkLogin'
+  'checkLogin',
+  'loginViewerGuest'
+]);
+
+const VIEWER_ALLOWED_ACTIONS = new Set([
+  'testConnection',
+  'checkDataVersion',
+  'getChurchSettings',
+  'checkLogin',
+  'loginViewerGuest',
+  'getRbacMatrix',
+  'getLaguPaged',
+  'getAllSongsForExport'
 ]);
 
 function getSupabase() {
@@ -604,6 +616,12 @@ async function handleAction(action, params, postData, sessionUser) {
       throw err;
     }
 
+    if (sessionUser.role === 'viewer' && !VIEWER_ALLOWED_ACTIONS.has(action)) {
+      const err = new Error('Mode Viewer hanya diizinkan mengakses Katalog Lagu dan Ekspor PDF.');
+      err.statusCode = 403;
+      throw err;
+    }
+
     const matrix = await getRbacMatrix(supabase);
     const checkPerm = (key) => {
       if (!hasRbacPermission(matrix, sessionUser.role, key)) {
@@ -650,6 +668,19 @@ async function handleAction(action, params, postData, sessionUser) {
     case 'checkLogin': {
       const p = postData || params;
       return await checkLogin(supabase, p.username, p.password);
+    }
+
+    case 'loginViewerGuest': {
+      const rbacMatrix = await getRbacMatrix(supabase);
+      const token = signSessionToken('Tamu Katalog', 'viewer');
+      return {
+        success: true,
+        message: 'Masuk sebagai Viewer Katalog!',
+        user: 'Tamu Katalog',
+        role: 'viewer',
+        rbacMatrix,
+        token
+      };
     }
 
     case 'getChurchSettings':

@@ -889,6 +889,26 @@
                         </button>
                     </form>
 
+                    <!-- Tombol Masuk 1-Klik Khusus Viewer Katalog Tanpa Password -->
+                    <div id="login-viewer-guest-box" class="hidden space-y-3.5 pt-1">
+                        <div
+                            class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-slate-600 dark:text-slate-300 leading-relaxed flex items-start gap-2.5">
+                            <svg class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="12" y1="16" x2="12" y2="12" />
+                                <line x1="12" y1="8" x2="12.01" y2="8" />
+                            </svg>
+                            <span>Masuk langsung tanpa password untuk mencari lirik lagu dan mengunduh katalog PDF resmi
+                                gereja.</span>
+                        </div>
+                        <button type="button" id="btn-login-viewer-guest" onclick="loginAsViewerGuest()"
+                            class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-emerald-600/25 transition-all duration-200 flex items-center justify-center gap-2 touch-target-active">
+                            <span>Masuk Katalog Tanpa Password</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
                     <div class="text-center space-y-1 pt-1">
                         <p class="text-xs text-slate-500 dark:text-slate-400">
                             Belum punya akun? <span class="font-bold text-emerald-600 dark:text-emerald-400">Hubungi
@@ -1059,6 +1079,11 @@
             class="flex flex-col items-center py-1 px-2 rounded-xl text-slate-500 dark:text-slate-400 transition touch-target-active">
             <i class="fa-solid fa-gear text-base"></i>
             <span class="text-[9px] font-bold mt-0.5">Setting</span>
+        </button>
+        <button onclick="handleLogout()" id="mb-btn-logout"
+            class="hidden flex flex-col items-center py-1 px-2 rounded-xl text-rose-500 dark:text-rose-400 transition touch-target-active">
+            <i class="fa-solid fa-right-from-bracket text-base"></i>
+            <span class="text-[9px] font-bold mt-0.5">Keluar</span>
         </button>
     </nav>
 
@@ -1268,7 +1293,7 @@
                     </div>
 
                     <div class="flex flex-row gap-2 w-full lg:w-auto">
-                        <button onclick="triggerAllSongsPDFExport()"
+                        <button id="btn-export-all-pdf" onclick="triggerAllSongsPDFExport()"
                             class="flex-1 lg:flex-none px-3.5 py-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:bg-slate-300 dark:hover:bg-slate-700 transition flex items-center justify-center gap-2 border border-slate-300 dark:border-slate-700 touch-target-active">
                             <i class="fa-solid fa-file-pdf text-rose-500"></i> <span class="hidden sm:inline">Ekspor
                                 Semua</span> PDF
@@ -1375,17 +1400,17 @@
                                         <label
                                             class="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Alat
                                             Ekspor &amp; Distribusi</label>
-                                        <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
-                                            <button onclick="copyLyricsToClipboard()"
+                                        <div id="active-song-export-grid" class="grid grid-cols-3 gap-1.5 sm:gap-2">
+                                            <button id="btn-copy-active-lyrics" onclick="copyLyricsToClipboard()"
                                                 class="h-11 px-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-lg border border-slate-300 dark:border-slate-700 transition text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 touch-target-active">
                                                 <i class="fa-solid fa-copy"></i> Salin
                                             </button>
-                                            <button onclick="triggerSingleWordExport()"
+                                            <button id="btn-export-single-word" onclick="triggerSingleWordExport()"
                                                 class="h-11 px-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-lg border border-slate-300 dark:border-slate-700 transition text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 touch-target-active"
                                                 title="Unduh Word">
                                                 <i class="fa-solid fa-file-word text-blue-500"></i> .WORD
                                             </button>
-                                            <button onclick="triggerSinglePDFExport()"
+                                            <button id="btn-export-single-pdf" onclick="triggerSinglePDFExport()"
                                                 class="h-11 px-1.5 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white rounded-lg border border-slate-300 dark:border-slate-700 transition text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 touch-target-active">
                                                 <i class="fa-solid fa-file-pdf text-rose-500"></i> .PDF
                                             </button>
@@ -1457,7 +1482,7 @@
                                 </div>
                             </div>
 
-                            <div
+                            <div id="card-song-revisions"
                                 class="glass p-4 sm:p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 space-y-3 sm:space-y-4 shadow-xl">
                                 <div
                                     class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2.5">
@@ -3255,6 +3280,7 @@
                 case 'getChurchSettings': runner.getChurchSettings(); break;
                 case 'getUsers': runner.getUsers(); break;
                 case 'checkLogin': runner.checkLogin(postData.username, postData.password); break;
+                case 'loginViewerGuest': runner.loginViewerGuest(); break;
                 case 'saveLagu': runner.saveLagu(postData, currentUsername); break;
                 case 'deleteLagu': runner.deleteLagu(params.id || postData.id, currentUsername); break;
                 case 'saveSongMap': runner.saveSongMap(postData.idLagu, postData.mapJson, currentUsername); break;
@@ -3570,6 +3596,8 @@
         var desc = document.getElementById('login-portal-desc');
         var userInput = document.getElementById('login-username');
         var submitText = document.getElementById('login-submit-text');
+        var loginForm = document.getElementById('login-form');
+        var viewerGuestBox = document.getElementById('login-viewer-guest-box');
 
         var activeClass = 'py-2 px-3 rounded-lg bg-emerald-600 text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm touch-target-active';
         var inactiveClass = 'py-2 px-3 rounded-lg text-slate-400 hover:text-white text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 touch-target-active';
@@ -3577,13 +3605,17 @@
         if (mode === 'viewer') {
             if (tabTeam) tabTeam.className = inactiveClass;
             if (tabViewer) tabViewer.className = activeClass;
-            if (badge) badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Portal Katalog Lagu &amp; Jadwal Ibadah</span>';
-            if (desc) desc.innerText = 'Akses baca untuk melihat katalog lirik lagu dan daftar playlist pelayanan minggu ini.';
+            if (loginForm) loginForm.classList.add('hidden');
+            if (viewerGuestBox) viewerGuestBox.classList.remove('hidden');
+            if (badge) badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Portal Katalog Lagu (Ekspor PDF)</span>';
+            if (desc) desc.innerText = 'Akses cepat tanpa password khusus untuk membaca katalog lirik lagu dan mengunduh PDF.';
             if (userInput) userInput.placeholder = 'Contoh: viewer atau username Anda...';
             if (submitText) submitText.innerText = 'Masuk sebagai Viewer';
         } else {
             if (tabTeam) tabTeam.className = activeClass;
             if (tabViewer) tabViewer.className = inactiveClass;
+            if (loginForm) loginForm.classList.remove('hidden');
+            if (viewerGuestBox) viewerGuestBox.classList.add('hidden');
             if (badge) badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Portal Worship Leader, Operator &amp; Admin</span>';
             if (desc) desc.innerText = 'Kelola katalog lirik, susun aransemen Song Map, atur playlist ibadah, dan jalankan proyektor altar.';
             if (userInput) userInput.placeholder = 'Ketik username Anda...';
@@ -3591,6 +3623,55 @@
         }
     }
     window.switchLoginPortalTab = switchLoginPortalTab;
+
+    function loginAsViewerGuest() {
+        var btn = document.getElementById('btn-login-viewer-guest');
+        var originalHtml = btn ? btn.innerHTML : '';
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-base mr-2"></i> Membuka Katalog...';
+        }
+        showToast("Membuka Katalog Lagu...", "info");
+
+        callBackend('loginViewerGuest', null, {}, function (response) {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+            if (response && response.success) {
+                currentUserRole = 'viewer';
+                currentUsername = response.user || 'Tamu Katalog';
+                if (response.rbacMatrix) currentRbacMatrix = response.rbacMatrix;
+
+                safeSetStorage('gbi_session_active', 'true');
+                if (response.token) safeSetStorage('gbi_session_token', response.token);
+                safeSetStorage('gbi_session_user', currentUsername);
+                safeSetStorage('gbi_session_role', currentUserRole);
+                safeSetStorage('gbi_session_rbac', JSON.stringify(currentRbacMatrix));
+                if (response.token) safeSetStorage('gbi_session_token', response.token);
+
+                showToast("Masuk sebagai Viewer Katalog!", "success");
+
+                var overlay = document.getElementById('login-overlay');
+                if (overlay) overlay.classList.add('hidden');
+
+                applyRbacUI();
+                switchTab('tab-lagu');
+                fetchSongs();
+                fetchChurchSettings();
+                startSmartSyncEngine();
+            } else {
+                showToast((response && response.message) ? response.message : "Gagal masuk mode Viewer.", "error");
+            }
+        }, function (err) {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+            }
+            showToast("Gagal membuka katalog: " + (err && err.message ? err.message : err), "error");
+        });
+    }
+    window.loginAsViewerGuest = loginAsViewerGuest;
 
     function formatSlideLyricsHTML(rawText) {
         if (!rawText || rawText.trim() === "" || rawText.trim() === "Slide Proyeksi Terpilih" || rawText.trim() === "-") {
@@ -4476,6 +4557,36 @@
         renderWlAvailableBlocks();
         renderWlTimeline();
         if (activePlaylist) renderPlaylistSequence();
+
+        var isPureViewer = (role === 'viewer');
+        var navIds = ['tab-dashboard', 'tab-playlist', 'tab-wl-deck', 'tab-pengaturan'];
+        navIds.forEach(function (tId) {
+            var sideBtn = document.getElementById('btn-' + tId);
+            var mobBtn = document.getElementById('mb-btn-' + tId);
+            if (sideBtn) sideBtn.style.display = isPureViewer ? 'none' : 'flex';
+            if (mobBtn) mobBtn.style.display = isPureViewer ? 'none' : 'flex';
+        });
+
+        var mbLogoutBtn = document.getElementById('mb-btn-logout');
+        if (mbLogoutBtn) mbLogoutBtn.style.display = isPureViewer ? 'flex' : 'none';
+
+        var btnCopyLyrics = document.getElementById('btn-copy-active-lyrics');
+        var btnSingleWord = document.getElementById('btn-export-single-word');
+        var btnSinglePdf = document.getElementById('btn-export-single-pdf');
+        var exportGrid = document.getElementById('active-song-export-grid');
+        var cardRevisions = document.getElementById('card-song-revisions');
+
+        if (btnCopyLyrics) btnCopyLyrics.style.display = isPureViewer ? 'none' : 'flex';
+        if (btnSingleWord) btnSingleWord.style.display = isPureViewer ? 'none' : 'flex';
+        if (btnSinglePdf) btnSinglePdf.style.display = 'flex';
+        if (exportGrid) {
+            exportGrid.className = isPureViewer ? 'grid grid-cols-1 gap-1.5 sm:gap-2' : 'grid grid-cols-3 gap-1.5 sm:gap-2';
+        }
+        if (cardRevisions) cardRevisions.style.display = isPureViewer ? 'none' : 'block';
+
+        if (isPureViewer) {
+            switchTab('tab-lagu');
+        }
     }
 
     function downloadWordFile(filename, htmlContent, isTwoColumn, exportOptions) {
@@ -5119,13 +5230,27 @@
                 });
 
                 var totalDocPages = doc.internal.getNumberOfPages();
+                var watermarkLabel = (mainName || "GBI KAIROS BENGKAYANG").toUpperCase();
                 for (var p = 1; p <= totalDocPages; p++) {
                     doc.setPage(p);
                     if (p > 1) {
-                        doc.setFont("helvetica", "normal");
+                        try {
+                            if (typeof doc.saveGraphicsState === 'function' && typeof doc.GState === 'function' && typeof doc.setGState === 'function') {
+                                doc.saveGraphicsState();
+                                doc.setGState(new doc.GState({ opacity: 0.08 }));
+                                doc.setFont("helvetica", "bold");
+                                doc.setFontSize(34);
+                                doc.setTextColor(30, 41, 59);
+                                doc.text(watermarkLabel, pageWidth / 2, pageHeight / 2, { align: "center", angle: 45 });
+                                doc.restoreGraphicsState();
+                            }
+                        } catch (wmErr) { }
+
+                        doc.setFont("helvetica", "bold");
                         doc.setFontSize(7);
                         doc.setTextColor(120, 120, 120);
-                        doc.text(mainName + " - KATALOG LAGU", margin, pageHeight - 6);
+                        doc.text(watermarkLabel + " - KATALOG LAGU RESMI", margin, pageHeight - 6);
+                        doc.setFont("helvetica", "normal");
                         doc.text("Halaman " + p + " dari " + totalDocPages, pageWidth - margin - 25, pageHeight - 6);
                     }
                 }
@@ -5311,8 +5436,14 @@
         loadExportSettingsFromMemory();
 
         var formatContainer = document.getElementById('export-format-selection-container');
+        var isPureViewer = currentUserRole && currentUserRole.toLowerCase() === 'viewer';
 
-        if (exportConfig && exportConfig.format) {
+        if (isPureViewer) {
+            if (formatContainer) formatContainer.style.display = 'none';
+            var radPdfOnly = document.querySelector('input[name="export-format-type"][value="pdf"]');
+            if (radPdfOnly) radPdfOnly.checked = true;
+            if (pendingExport) pendingExport.format = 'pdf';
+        } else if (exportConfig && exportConfig.format) {
             if (formatContainer) formatContainer.style.display = 'none';
             var radFormat = document.querySelector('input[name="export-format-type"][value="' + exportConfig.format + '"]');
             if (radFormat) radFormat.checked = true;
@@ -5689,7 +5820,6 @@
                 }
 
                 safeSetStorage('gbi_session_active', 'true');
-                if (response.token) safeSetStorage('gbi_session_token', response.token);
                 safeSetStorage('gbi_session_user', currentUsername);
                 safeSetStorage('gbi_session_role', currentUserRole);
                 safeSetStorage('gbi_session_rbac', JSON.stringify(currentRbacMatrix));
@@ -5701,11 +5831,13 @@
 
                 applyRbacUI();
                 fetchSongs();
-                fetchPlaylists();
-                loadDashboard();
                 fetchChurchSettings();
-                if (hasPermission('canManageUsers')) fetchUsers();
-                if (hasPermission('canSystemSettings') || currentUserRole === 'admin') renderRbacMatrixTable(currentRbacMatrix);
+                if (currentUserRole !== 'viewer') {
+                    fetchPlaylists();
+                    loadDashboard();
+                    if (hasPermission('canManageUsers')) fetchUsers();
+                    if (hasPermission('canSystemSettings') || currentUserRole === 'admin') renderRbacMatrixTable(currentRbacMatrix);
+                }
                 startSmartSyncEngine();
             } else {
                 var errMsg = (response && response.message) ? response.message : "Salah Password";
@@ -6001,8 +6133,10 @@
                     currentLocalDbVersion = res.version;
                     updateSyncStatusUI('syncing', 'Updating...');
                     fetchSongs();
-                    fetchPlaylists();
-                    loadDashboard();
+                    if (!currentUserRole || currentUserRole.toLowerCase() !== 'viewer') {
+                        fetchPlaylists();
+                        loadDashboard();
+                    }
                     fetchChurchSettings();
                     setTimeout(function () { updateSyncStatusUI('synced'); }, 1200);
                 } else {
@@ -6041,6 +6175,9 @@
     }
 
     function switchTab(tabId) {
+        if (currentUserRole && currentUserRole.toLowerCase() === 'viewer') {
+            tabId = 'tab-lagu';
+        }
         document.querySelectorAll('.tab-content').forEach(function (el) { el.classList.add('hidden'); });
         var targetTab = document.getElementById(tabId);
         if (targetTab) {
@@ -6350,7 +6487,9 @@
 
         renderStanzasNavigation(song);
         renderSongsList(songsData);
-        fetchRevisions(song.id);
+        if (!currentUserRole || currentUserRole.toLowerCase() !== 'viewer') {
+            fetchRevisions(song.id);
+        }
     }
 
     function fetchRevisions(songId) {
@@ -8468,7 +8607,9 @@
         updateSyncStatusUI('synced', 'Live Synced');
         showToast("Koneksi Internet Terhubung Kembali! Memperbarui data...", "success");
         fetchSongs();
-        fetchPlaylists();
+        if (!currentUserRole || currentUserRole.toLowerCase() !== 'viewer') {
+            fetchPlaylists();
+        }
     });
 
     window.addEventListener('offline', function () {
@@ -8682,17 +8823,19 @@
 
         if (isSessionActive) {
             applyRbacUI();
-            var savedTab = safeGetStorage('gbi_active_tab') || 'tab-dashboard';
+            var isViewerSession = currentUserRole && currentUserRole.toLowerCase() === 'viewer';
+            var savedTab = isViewerSession ? 'tab-lagu' : (safeGetStorage('gbi_active_tab') || 'tab-dashboard');
             switchTab(savedTab);
 
-            var savedSettingsCat = safeGetStorage('gbi_active_settings_category') || 'sync-cache';
-            switchPengaturanCategory(savedSettingsCat);
-
             fetchSongs();
-            fetchPlaylists();
-            loadDashboard();
-            if (hasPermission('canManageUsers')) fetchUsers();
-            if (hasPermission('canSystemSettings') || currentUserRole === 'admin') renderRbacMatrixTable(currentRbacMatrix);
+            if (!isViewerSession) {
+                var savedSettingsCat = safeGetStorage('gbi_active_settings_category') || 'sync-cache';
+                switchPengaturanCategory(savedSettingsCat);
+                fetchPlaylists();
+                loadDashboard();
+                if (hasPermission('canManageUsers')) fetchUsers();
+                if (hasPermission('canSystemSettings') || currentUserRole === 'admin') renderRbacMatrixTable(currentRbacMatrix);
+            }
             startSmartSyncEngine();
         }
     });
