@@ -3320,7 +3320,6 @@
                 .then(function (data) {
                     if (data && data.authRequired) {
                         safeRemoveStorage('gbi_session_active');
-                safeRemoveStorage('gbi_session_token');
                         safeRemoveStorage('gbi_session_token');
                         var ov = document.getElementById('login-overlay');
                         if (ov) ov.classList.remove('hidden');
@@ -3644,11 +3643,11 @@
                 if (response.rbacMatrix) currentRbacMatrix = response.rbacMatrix;
 
                 safeSetStorage('gbi_session_active', 'true');
-                if (response.token) safeSetStorage('gbi_session_token', response.token);
                 safeSetStorage('gbi_session_user', currentUsername);
                 safeSetStorage('gbi_session_role', currentUserRole);
                 safeSetStorage('gbi_session_rbac', JSON.stringify(currentRbacMatrix));
                 if (response.token) safeSetStorage('gbi_session_token', response.token);
+                else safeRemoveStorage('gbi_session_token');
 
                 showToast("Masuk sebagai Viewer Katalog!", "success");
 
@@ -5827,6 +5826,8 @@
                 safeSetStorage('gbi_session_user', currentUsername);
                 safeSetStorage('gbi_session_role', currentUserRole);
                 safeSetStorage('gbi_session_rbac', JSON.stringify(currentRbacMatrix));
+                if (response.token) safeSetStorage('gbi_session_token', response.token);
+                else safeRemoveStorage('gbi_session_token');
 
                 showToast("Login Berhasil! Role: " + currentUserRole.toUpperCase(), "success");
 
@@ -6077,6 +6078,7 @@
                 stopSmartSyncEngine();
 
                 safeRemoveStorage('gbi_session_active');
+                safeRemoveStorage('gbi_session_token');
                 safeRemoveStorage('gbi_session_user');
                 safeRemoveStorage('gbi_session_role');
                 safeRemoveStorage('gbi_session_rbac');
