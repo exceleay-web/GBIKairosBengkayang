@@ -690,11 +690,10 @@
 
             <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4 text-left">
                 <div id="login-vercel-api-container" class="space-y-1.5 hidden">
-                    <label class="text-[10px] font-bold text-amber-500 uppercase tracking-wide block">URL Web App GAS
-                        (Mode Vercel Host)</label>
+                    <label class="text-[10px] font-bold text-amber-500 uppercase tracking-wide block">Endpoint REST API Backend</label>
                     <input type="url" id="login-vercel-api-url"
                         class="w-full bg-slate-950 border border-amber-500/50 rounded-xl px-3 py-2 text-xs text-amber-300 placeholder-slate-600 focus:outline-none focus:border-amber-400"
-                        placeholder="https://script.google.com/macros/s/.../exec">
+                        placeholder="https://gbi-kairos-bengkayang.vercel.app/api">
                 </div>
 
                 <div class="space-y-1.5">
@@ -1861,17 +1860,14 @@
                                     <i class="fa-solid fa-globe text-blue-500"></i> Konfigurasi Vercel REST API Endpoint
                                 </h4>
                                 <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                                    Masukkan Web App URL Google Apps Script (berakhiran <code
-                                        class="font-mono text-emerald-500">/exec</code>) jika aplikasi ini diakses via
-                                    hosting eksternal Vercel.
+                                    Endpoint API bawaan terhubung otomatis ke backend Vercel + Supabase (<code class="font-mono text-emerald-500">/api</code>). Ubah hanya jika diarahkan ke server lain.
                                 </p>
                                 <div class="space-y-2 pt-1">
                                     <div class="space-y-1">
                                         <label
-                                            class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">URL
-                                            Web App GAS (/exec)</label>
+                                            class="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">URL Endpoint API (/api)</label>
                                         <input type="url" id="setting-vercel-api-url"
-                                            placeholder="https://script.google.com/macros/s/.../exec"
+                                            placeholder="https://gbi-kairos-bengkayang.vercel.app/api"
                                             class="w-full bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:border-brand/60 touch-target-active">
                                     </div>
                                     <div class="flex items-center space-x-2 pt-1">
@@ -2801,7 +2797,12 @@
     }
 
     var DEFAULT_VERCEL_API_URL = (typeof window !== 'undefined' && window.location && window.location.origin && window.location.origin.indexOf('http') === 0) ? (window.location.origin + '/api') : '/api';
-    var VERCEL_GAS_API_URL = safeGetStorage('gbi_gas_api_url') || DEFAULT_VERCEL_API_URL;
+    var storedLegacyApiUrl = safeGetStorage('gbi_gas_api_url');
+    if (storedLegacyApiUrl && storedLegacyApiUrl.indexOf('script.google.com') !== -1) {
+        safeRemoveStorage('gbi_gas_api_url');
+        storedLegacyApiUrl = '';
+    }
+    var VERCEL_GAS_API_URL = storedLegacyApiUrl || DEFAULT_VERCEL_API_URL;
 
     function setGasApiUrl(url) {
         if (url) {
@@ -8347,7 +8348,7 @@
         if (typeof google === 'undefined' || !google.script || !google.script.run) {
             if (!VERCEL_GAS_API_URL) {
                 setTimeout(function () {
-                    showToast("Aplikasi dibuka via Vercel: Harap masukkan URL Web App GAS di menu Pengaturan!", "error");
+                    showToast("Endpoint API Vercel siap digunakan.", "error");
                 }, 800);
             }
         }
