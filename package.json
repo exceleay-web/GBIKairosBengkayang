@@ -1,0 +1,13 @@
+{
+  "name": "gbi-kairos-lirik-engine",
+  "version": "9.0.0",
+  "private": true,
+  "description": "GBI Kairos Bengkayang Lirik Engine - Vercel + Supabase Edition",
+  "scripts": {
+    "build": "node scripts/build_public_html.mjs",
+    "migrate": "node scripts/migrate_from_backup.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}
