@@ -669,74 +669,243 @@
         class="fixed top-0 left-0 right-0 h-1 bg-brand z-[30000] hidden animate-pulse shadow-[0_0_10px_#00ffaa]"></div>
 
     <div id="login-overlay"
-        class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-100 dark:bg-[#0b0f19] px-4 transition-all duration-500"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-[#050a14] bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.10),_transparent_55%),radial-gradient(ellipse_at_bottom_left,_rgba(30,64,175,0.18),_transparent_55%)] p-3 sm:p-6 overflow-y-auto transition-all duration-500"
         style="z-index: 10000;">
         <div
-            class="glass border border-slate-300 dark:border-slate-800/80 w-full max-w-md p-6 sm:p-8 rounded-3xl shadow-2xl flex flex-col space-y-6 text-center">
-            <div class="space-y-3">
-                <div id="login-logo-container"
-                    class="mx-auto p-1 rounded-2xl bg-slate-200/30 dark:bg-slate-800/20 border border-slate-300/40 dark:border-slate-800/40 shadow-[0_0_20px_rgba(0,255,170,0.06)] w-16 h-16 flex items-center justify-center overflow-hidden shrink-0">
-                    <i id="login-logo-icon" class="fa-solid fa-music text-brand text-2xl"></i>
-                    <img id="login-logo-img" class="w-full h-full object-contain hidden" alt="Logo Gereja">
+            class="w-full max-w-5xl rounded-3xl overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.65)] border border-slate-800/80 grid grid-cols-1 lg:grid-cols-12 my-auto">
+
+            <!-- PANEL KIRI: IDENTITAS GEREJA & DAFTAR FITUR (DESKTOP/TABLET) -->
+            <div
+                class="hidden lg:flex lg:col-span-6 bg-gradient-to-br from-[#0b132b] via-[#0e1b3d] to-[#112a63] p-8 xl:p-10 flex-col justify-between text-white relative overflow-hidden">
+                <div
+                    class="absolute -right-20 -bottom-20 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none">
                 </div>
-                <div>
-                    <h2 id="login-church-title"
-                        class="text-xl font-extrabold text-slate-900 dark:text-white tracking-wide">GBI KAIROS
-                        BENGKAYANG</h2>
-                    <p id="login-church-sub"
-                        class="text-xs text-emerald-600 dark:text-brand font-bold uppercase tracking-wider">TIM
-                        MULTIMEDIA GBI KAIROS BENGKAYANG</p>
+                <div class="space-y-6 relative z-10">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <div id="login-logo-container"
+                            class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 p-1 flex items-center justify-center overflow-hidden shrink-0 shadow-md">
+                            <i id="login-logo-icon" class="fa-solid fa-music text-emerald-400 text-lg"></i>
+                            <img id="login-logo-img" class="w-full h-full object-contain hidden" alt="Logo Gereja">
+                        </div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+                            <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="3" width="20" height="14" rx="2" />
+                                <line x1="8" y1="21" x2="16" y2="21" />
+                                <line x1="12" y1="17" x2="12" y2="21" />
+                            </svg>
+                            <span id="login-church-sub"
+                                class="text-[10px] font-extrabold uppercase tracking-wider text-slate-100">PORTAL
+                                MULTIMEDIA IBADAH RESMI</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h2 id="login-church-title"
+                            class="text-2xl xl:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                            GBI KAIROS BENGKAYANG</h2>
+                        <p class="text-xs xl:text-sm text-slate-300 leading-relaxed">
+                            Platform terpadu manajemen lirik ibadah untuk Worship Leader, Operator Proyektor, dan Tim
+                            Multimedia. Kelola katalog lirik, Song Map, jadwal playlist liturgi, dan proyeksi altar
+                            secara real-time.
+                        </p>
+                    </div>
+
+                    <ul class="space-y-3 pt-1">
+                        <li class="flex items-start gap-2.5 text-xs leading-relaxed">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="text-slate-300"><strong class="text-white">Katalog Lirik &amp;
+                                    Anti-Duplikat:</strong> Pencarian instan judul/lirik, transpose nada dasar, dan
+                                riwayat revisi 1-klik.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs leading-relaxed">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="text-slate-300"><strong class="text-white">WL Deck (Song Map):</strong> Susun
+                                urutan bait lagu secara interaktif dengan sentuhan jari dan referensi YouTube.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs leading-relaxed">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="text-slate-300"><strong class="text-white">Proyektor Altar Real-Time:</strong>
+                                Layar proyeksi mandiri Auto-Fit dengan bilah pantau panggung (Stage Prompter).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs leading-relaxed">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="text-slate-300"><strong class="text-white">Playlist &amp; Ekspor
+                                    Liturgi:</strong> Unduh lembar panduan MS Word (.doc), PDF bersampul, dan salin
+                                format WhatsApp.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5 text-xs leading-relaxed">
+                            <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span class="text-slate-300"><strong class="text-white">Cloud &amp; Mode Offline:</strong>
+                                Database real-time dengan cache lokal agar tetap aman saat ibadah tanpa internet.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-white/10 flex items-center justify-between text-[10px] text-slate-400 relative z-10">
+                    <span class="font-semibold tracking-wider uppercase">Lirik Engine System</span>
+                    <span class="font-mono text-emerald-400 font-bold">ONLINE READY</span>
                 </div>
             </div>
 
-            <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4 text-left">
-                <div id="login-vercel-api-container" class="space-y-1.5 hidden">
-                    <label class="text-[10px] font-bold text-amber-500 uppercase tracking-wide block">Endpoint REST API Backend</label>
-                    <input type="url" id="login-vercel-api-url"
-                        class="w-full bg-slate-950 border border-amber-500/50 rounded-xl px-3 py-2 text-xs text-amber-300 placeholder-slate-600 focus:outline-none focus:border-amber-400"
-                        placeholder="https://gbi-kairos-bengkayang.vercel.app/api">
+            <!-- PANEL KANAN: FORM LOGIN BERSIH + WATERMARK LOGO -->
+            <div
+                class="lg:col-span-6 bg-white dark:bg-[#111827] p-6 sm:p-8 xl:p-10 flex flex-col justify-between relative overflow-hidden">
+
+                <!-- Watermark Logo Gereja Samar di Belakang Form -->
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+                    <img id="login-logo-watermark"
+                        class="w-60 h-60 object-contain opacity-[0.06] dark:opacity-[0.05] hidden" alt="">
                 </div>
 
-                <div class="space-y-1.5">
-                    <label
-                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block">Username</label>
-                    <div class="relative">
-                        <input type="text" id="login-username" required
-                            class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-3 pl-10 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/40 touch-target-active"
-                            placeholder="Ketik username...">
-                        <div class="absolute left-3.5 top-3.5 text-slate-400 dark:text-slate-500 text-xs">
-                            <i class="fa-solid fa-user"></i>
+                <div class="space-y-5 relative z-10">
+                    <!-- Header Ringkas Khusus Layar HP / APK Kodular -->
+                    <div class="flex lg:hidden items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div
+                            class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700 p-1 flex items-center justify-center overflow-hidden shrink-0">
+                            <i id="login-logo-icon-mb" class="fa-solid fa-music text-emerald-400 text-lg"></i>
+                            <img id="login-logo-img-mb" class="w-full h-full object-contain hidden" alt="Logo Gereja">
+                        </div>
+                        <div class="min-w-0">
+                            <h2 id="login-church-title-mb"
+                                class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                                GBI KAIROS BENGKAYANG</h2>
+                            <p id="login-church-sub-mb"
+                                class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider truncate">
+                                TIM MULTIMEDIA GBI KAIROS BENGKAYANG</p>
                         </div>
                     </div>
-                </div>
 
-                <div class="space-y-1.5">
-                    <label
-                        class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide block">Password</label>
-                    <div class="relative">
-                        <input type="password" id="login-password" required
-                            class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-3 pl-10 pr-10 text-sm text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-brand/60 focus:ring-1 focus:ring-brand/40 touch-target-active"
-                            placeholder="Ketik password...">
-                        <div class="absolute left-3.5 top-3.5 text-slate-400 dark:text-slate-500 text-xs">
-                            <i class="fa-solid fa-lock"></i>
+                    <!-- Baris Atas: Pill Switcher Akses + Toggle Tema -->
+                    <div class="flex items-center gap-2.5">
+                        <div
+                            class="flex-1 bg-[#0b132b] p-1 rounded-xl grid grid-cols-2 gap-1 border border-slate-800 shadow-sm">
+                            <button type="button" id="login-tab-team" onclick="switchLoginPortalTab('team')"
+                                class="py-2 px-3 rounded-lg bg-emerald-600 text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm touch-target-active">
+                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                                <span>Tim Pelayanan</span>
+                            </button>
+                            <button type="button" id="login-tab-viewer" onclick="switchLoginPortalTab('viewer')"
+                                class="py-2 px-3 rounded-lg text-slate-400 hover:text-white text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 touch-target-active">
+                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 18V5l12-2v13" />
+                                    <circle cx="6" cy="18" r="3" />
+                                    <circle cx="18" cy="16" r="3" />
+                                </svg>
+                                <span>Viewer Katalog</span>
+                            </button>
                         </div>
-                        <button type="button" onclick="togglePasswordVisibility()"
-                            class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-700 dark:hover:text-white transition p-1 rounded-md touch-target-active"
-                            title="Tampilkan/Sembunyikan password">
-                            <i id="eye-icon" class="fa-solid fa-eye text-xs"></i>
+
+                        <button type="button" onclick="toggleTheme()"
+                            class="w-10 h-10 rounded-xl bg-[#0b132b] hover:bg-slate-800 text-amber-400 border border-slate-800 flex items-center justify-center shrink-0 transition touch-target-active shadow-sm"
+                            title="Ubah Mode Gelap / Terang" aria-label="Toggle Theme">
+                            <i id="theme-toggle-icon-login" class="fa-solid fa-sun text-sm"></i>
                         </button>
                     </div>
+
+                    <!-- Badge & Deskripsi Akses Aktif -->
+                    <div class="space-y-1.5">
+                        <span id="login-portal-badge"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-[11px] font-bold">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                            <span>Portal Worship Leader, Operator &amp; Admin</span>
+                        </span>
+                        <p id="login-portal-desc"
+                            class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Kelola katalog lirik, susun aransemen Song Map, atur playlist ibadah, dan jalankan proyektor
+                            altar.
+                        </p>
+                    </div>
+
+                    <!-- Form Login Utama -->
+                    <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-4 text-left">
+                        <div id="login-vercel-api-container" class="space-y-1.5 hidden">
+                            <label class="text-[10px] font-bold text-amber-500 uppercase tracking-wide block">Endpoint
+                                REST API Backend</label>
+                            <input type="url" id="login-vercel-api-url"
+                                class="w-full bg-slate-950 border border-amber-500/50 rounded-xl px-3 py-2 text-xs text-amber-300 placeholder-slate-600 focus:outline-none focus:border-amber-400"
+                                placeholder="https://gbi-kairos-bengkayang.vercel.app/api">
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label
+                                class="text-xs font-semibold text-slate-600 dark:text-slate-300 block">Username</label>
+                            <div class="relative">
+                                <input type="text" id="login-username" required
+                                    class="w-full bg-[#0f172a] border border-slate-700/80 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 transition touch-target-active"
+                                    placeholder="Ketik username Anda...">
+                                <div class="absolute left-3.5 top-3.5 text-slate-400 text-xs">
+                                    <i class="fa-solid fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 block">Kata Sandi
+                                (Password)</label>
+                            <div class="relative">
+                                <input type="password" id="login-password" required
+                                    class="w-full bg-[#0f172a] border border-slate-700/80 rounded-xl px-4 py-3 pl-10 pr-10 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/50 transition touch-target-active"
+                                    placeholder="Masukkan password akun...">
+                                <div class="absolute left-3.5 top-3.5 text-slate-400 text-xs">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <button type="button" onclick="togglePasswordVisibility()"
+                                    class="absolute right-3.5 top-3 text-slate-400 hover:text-white transition p-1 rounded-md touch-target-active"
+                                    title="Tampilkan/Sembunyikan password">
+                                    <i id="eye-icon" class="fa-solid fa-eye text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="login-submit-btn"
+                            class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-emerald-600/25 transition-all duration-200 flex items-center justify-center gap-2 touch-target-active">
+                            <span id="login-submit-text">Masuk Aplikasi</span>
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                        </button>
+                    </form>
+
+                    <div class="text-center space-y-1 pt-1">
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Belum punya akun? <span class="font-bold text-emerald-600 dark:text-emerald-400">Hubungi
+                                Admin Multimedia</span>
+                        </p>
+                        <p class="text-[11px] text-slate-400 dark:text-slate-500">
+                            ( Mendukung akses Admin / WL / Operator / Viewer )
+                        </p>
+                    </div>
                 </div>
 
-                <button type="submit" id="login-submit-btn"
-                    class="w-full py-3.5 rounded-xl bg-brand text-slate-950 hover:bg-brand-hover font-extrabold text-sm uppercase tracking-wider neon-btn transition flex items-center justify-center gap-2 touch-target-active">
-                    Masuk Aplikasi <i class="fa-solid fa-right-to-bracket"></i>
-                </button>
-            </form>
-
-            <div class="border-t border-slate-200 dark:border-slate-800/60 pt-4">
-                <p class="text-[9px] text-slate-400 dark:text-slate-600 font-mono tracking-widest uppercase font-bold">
-                    DEVELOPED BY 91KMEDW</p>
+                <div class="border-t border-slate-200 dark:border-slate-800 pt-4 mt-6 text-center relative z-10">
+                    <p
+                        class="text-[10px] text-slate-400 dark:text-slate-500 font-mono tracking-wider uppercase font-semibold">
+                        &copy; 2026 GBI KAIROS BENGKAYANG &bull; DEVELOPED BY 91KMEDW
+                    </p>
+                </div>
             </div>
         </div>
     </div>
@@ -3373,19 +3542,51 @@
         var desktopIcon = document.getElementById('theme-toggle-icon-desktop');
         var settingIcon = document.getElementById('theme-toggle-icon-setting');
         var settingText = document.getElementById('theme-toggle-text-setting');
+        var loginIcon = document.getElementById('theme-toggle-icon-login');
 
         if (isDark) {
             if (mobileIcon) mobileIcon.className = "fa-solid fa-moon text-amber-500 text-base";
             if (desktopIcon) desktopIcon.className = "fa-solid fa-moon text-amber-500 text-xs";
             if (settingIcon) settingIcon.className = "fa-solid fa-moon text-xs";
             if (settingText) settingText.innerText = "Mode Gelap (Aktif)";
+            if (loginIcon) loginIcon.className = "fa-solid fa-moon text-amber-400 text-sm";
         } else {
             if (mobileIcon) mobileIcon.className = "fa-solid fa-sun text-amber-500 text-base";
             if (desktopIcon) desktopIcon.className = "fa-solid fa-sun text-amber-500 text-xs";
             if (settingIcon) settingIcon.className = "fa-solid fa-sun text-xs";
             if (settingText) settingText.innerText = "Mode Terang (Aktif)";
+            if (loginIcon) loginIcon.className = "fa-solid fa-sun text-amber-400 text-sm";
         }
     }
+
+    function switchLoginPortalTab(mode) {
+        var tabTeam = document.getElementById('login-tab-team');
+        var tabViewer = document.getElementById('login-tab-viewer');
+        var badge = document.getElementById('login-portal-badge');
+        var desc = document.getElementById('login-portal-desc');
+        var userInput = document.getElementById('login-username');
+        var submitText = document.getElementById('login-submit-text');
+
+        var activeClass = 'py-2 px-3 rounded-lg bg-emerald-600 text-white text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm touch-target-active';
+        var inactiveClass = 'py-2 px-3 rounded-lg text-slate-400 hover:text-white text-xs font-semibold transition-all duration-200 flex items-center justify-center gap-1.5 touch-target-active';
+
+        if (mode === 'viewer') {
+            if (tabTeam) tabTeam.className = inactiveClass;
+            if (tabViewer) tabViewer.className = activeClass;
+            if (badge) badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Portal Katalog Lagu &amp; Jadwal Ibadah</span>';
+            if (desc) desc.innerText = 'Akses baca untuk melihat katalog lirik lagu dan daftar playlist pelayanan minggu ini.';
+            if (userInput) userInput.placeholder = 'Contoh: viewer atau username Anda...';
+            if (submitText) submitText.innerText = 'Masuk sebagai Viewer';
+        } else {
+            if (tabTeam) tabTeam.className = activeClass;
+            if (tabViewer) tabViewer.className = inactiveClass;
+            if (badge) badge.innerHTML = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Portal Worship Leader, Operator &amp; Admin</span>';
+            if (desc) desc.innerText = 'Kelola katalog lirik, susun aransemen Song Map, atur playlist ibadah, dan jalankan proyektor altar.';
+            if (userInput) userInput.placeholder = 'Ketik username Anda...';
+            if (submitText) submitText.innerText = 'Masuk Aplikasi';
+        }
+    }
+    window.switchLoginPortalTab = switchLoginPortalTab;
 
     function formatSlideLyricsHTML(rawText) {
         if (!rawText || rawText.trim() === "" || rawText.trim() === "Slide Proyeksi Terpilih" || rawText.trim() === "-") {
@@ -3948,8 +4149,12 @@
 
         var loginTitle = document.getElementById('login-church-title');
         var loginSub = document.getElementById('login-church-sub');
+        var loginTitleMb = document.getElementById('login-church-title-mb');
+        var loginSubMb = document.getElementById('login-church-sub-mb');
         if (loginTitle) loginTitle.innerText = nama1 + " " + nama2;
         if (loginSub) loginSub.innerText = sub + " " + nama1 + " " + nama2;
+        if (loginTitleMb) loginTitleMb.innerText = nama1 + " " + nama2;
+        if (loginSubMb) loginSubMb.innerText = sub + " " + nama1 + " " + nama2;
 
         var mobileTitle = document.getElementById('mobile-church-title');
         if (mobileTitle) mobileTitle.innerText = nama1 + " " + nama2;
@@ -3990,6 +4195,32 @@
                 }
             }
         });
+
+        var loginIconMb = document.getElementById('login-logo-icon-mb');
+        var loginImgMb = document.getElementById('login-logo-img-mb');
+        var loginWatermark = document.getElementById('login-logo-watermark');
+        if (logoUrl && logoUrl.trim() !== '') {
+            if (loginImgMb && loginIconMb) {
+                loginImgMb.src = logoUrl;
+                loginImgMb.onload = function () {
+                    loginImgMb.classList.remove('hidden');
+                    loginIconMb.classList.add('hidden');
+                };
+                loginImgMb.onerror = function () {
+                    loginImgMb.classList.add('hidden');
+                    loginIconMb.classList.remove('hidden');
+                };
+            }
+            if (loginWatermark) {
+                loginWatermark.src = logoUrl;
+                loginWatermark.onload = function () { loginWatermark.classList.remove('hidden'); };
+                loginWatermark.onerror = function () { loginWatermark.classList.add('hidden'); };
+            }
+        } else {
+            if (loginImgMb) loginImgMb.classList.add('hidden');
+            if (loginIconMb) loginIconMb.classList.remove('hidden');
+            if (loginWatermark) loginWatermark.classList.add('hidden');
+        }
 
         updateLogoPreviewUI(rawLogo);
 
