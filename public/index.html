@@ -8,6 +8,7 @@
     <title>GBI KAIROS BENGKAYANG - TIM MULTIMEDIA</title>
 
     <meta name="theme-color" content="#0b0f19">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="GBI Kairos Engine">
@@ -8368,24 +8369,26 @@
         }
 
         initTheme();
-        applyRbacUI();
         setupMobileSwipeListeners();
         fetchChurchSettings();
         loadExportSettingsFromMemory();
         updateStorageUsageMeter();
 
-        var savedTab = safeGetStorage('gbi_active_tab') || 'tab-dashboard';
-        switchTab(savedTab);
+        if (isSessionActive) {
+            applyRbacUI();
+            var savedTab = safeGetStorage('gbi_active_tab') || 'tab-dashboard';
+            switchTab(savedTab);
 
-        var savedSettingsCat = safeGetStorage('gbi_active_settings_category') || 'sync-cache';
-        switchPengaturanCategory(savedSettingsCat);
+            var savedSettingsCat = safeGetStorage('gbi_active_settings_category') || 'sync-cache';
+            switchPengaturanCategory(savedSettingsCat);
 
-        fetchSongs();
-        fetchPlaylists();
-        loadDashboard();
-        if (hasPermission('canManageUsers')) fetchUsers();
-        if (hasPermission('canSystemSettings') || currentUserRole === 'admin') renderRbacMatrixTable(currentRbacMatrix);
-        startSmartSyncEngine();
+            fetchSongs();
+            fetchPlaylists();
+            loadDashboard();
+            if (hasPermission('canManageUsers')) fetchUsers();
+            if (hasPermission('canSystemSettings') || currentUserRole === 'admin') renderRbacMatrixTable(currentRbacMatrix);
+            startSmartSyncEngine();
+        }
     });
 </script>
 
