@@ -2820,6 +2820,7 @@
                         class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="user-form" onsubmit="handleUserFormSubmit(event)" class="p-4 sm:p-6 space-y-4">
+                <input type="hidden" id="form-user-original">
                 <div class="space-y-1.5">
                     <label
                         class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Username</label>
@@ -2831,6 +2832,9 @@
                         class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Password</label>
                     <input type="text" id="form-user-pass" required placeholder="Ketik password..."
                         class="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-800 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:border-brand/60 touch-target-active">
+                    <p id="form-user-pass-hint" class="hidden text-[10px] text-slate-500 dark:text-slate-400">
+                        Kosongkan jika tidak ingin mengubah password saat ini.
+                    </p>
                 </div>
                 <div class="space-y-1.5">
                     <label class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Peran
@@ -5749,31 +5753,100 @@
                 '<span class="text-[9px] uppercase font-mono font-extrabold px-1.5 py-0.5 rounded border border-brand/30 bg-brand/10 text-emerald-600 dark:text-brand">' + escapeHtml(urole) + '</span>';
             item.appendChild(left);
 
+            var actions = document.createElement('div');
+            actions.className = 'flex items-center space-x-1 shrink-0';
+
+            if (uname.toLowerCase() === 'admin') {
+                var masterBadge = document.createElement('span');
+                masterBadge.className = 'text-[9px] text-slate-400 dark:text-slate-600 font-bold uppercase mr-1';
+                masterBadge.innerText = 'Master';
+                actions.appendChild(masterBadge);
+            }
+
+            var editBtn = document.createElement('button');
+            editBtn.type = 'button';
+            editBtn.className = 'text-slate-400 hover:text-emerald-500 dark:hover:text-brand p-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-slate-800/60 transition touch-target-active';
+            editBtn.title = uname.toLowerCase() === 'admin' ? 'Ubah Password Admin' : 'Edit Pengguna';
+            editBtn.setAttribute('data-username', uname);
+            editBtn.setAttribute('data-role', urole);
+            editBtn.innerHTML = '<i class="fa-solid fa-pen-to-square text-xs"></i>';
+            editBtn.addEventListener('click', function () {
+                openUserModal({
+                    username: this.getAttribute('data-username'),
+                    role: this.getAttribute('data-role')
+                });
+            });
+            actions.appendChild(editBtn);
+
             if (uname.toLowerCase() !== 'admin') {
                 var delBtn = document.createElement('button');
                 delBtn.type = 'button';
-                delBtn.className = 'text-slate-400 hover:text-rose-500 p-1.5 touch-target-active';
+                delBtn.className = 'text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-500/10 transition touch-target-active';
+                delBtn.title = 'Hapus Pengguna';
                 delBtn.setAttribute('data-username', uname);
                 delBtn.innerHTML = '<i class="fa-solid fa-trash-can text-xs"></i>';
                 delBtn.addEventListener('click', function () {
                     deleteUserById(this.getAttribute('data-username'));
                 });
-                item.appendChild(delBtn);
-            } else {
-                var masterBadge = document.createElement('span');
-                masterBadge.className = 'text-[9px] text-slate-400 dark:text-slate-600 font-bold uppercase';
-                masterBadge.innerText = 'Master';
-                item.appendChild(masterBadge);
+                actions.appendChild(delBtn);
             }
 
+            item.appendChild(actions);
             container.appendChild(item);
         });
     }
 
-    function openUserModal() {
+    function openUserModal(userToEdit) {
         var modal = document.getElementById('form-user-modal');
         var form = document.getElementById('user-form');
+        var titleEl = document.getElementById('form-user-title');
+        var origInput = document.getElementById('form-user-original');
+        var nameInput = document.getElementById('form-user-name');
+        var passInput = document.getElementById('form-user-pass');
+        var passHint = document.getElementById('form-user-pass-hint');
+        var roleSelect = document.getElementById('form-user-role');
+
         if (form) form.reset();
+
+        var isEdit = Boolean(userToEdit && userToEdit.username);
+        var isMasterAdmin = isEdit && String(userToEdit.username).trim().toLowerCase() === 'admin';
+
+        if (titleEl) {
+            titleEl.innerHTML = '<i class="fa-solid fa-user-gear text-emerald-600 dark:text-brand"></i> ' + (isEdit ? 'Edit Pengguna' : 'Tambah Pengguna Baru');
+        }
+        if (origInput) origInput.value = isEdit ? String(userToEdit.username).trim() : '';
+
+        if (nameInput) {
+            nameInput.value = isEdit ? String(userToEdit.username).trim() : '';
+            nameInput.readOnly = isMasterAdmin;
+            if (isMasterAdmin) {
+                nameInput.classList.add('opacity-70', 'cursor-not-allowed');
+            } else {
+                nameInput.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        }
+
+        if (roleSelect) {
+            roleSelect.value = isEdit ? String(userToEdit.role || 'viewer').toLowerCase() : 'operator';
+            roleSelect.disabled = isMasterAdmin;
+            if (isMasterAdmin) {
+                roleSelect.value = 'admin';
+                roleSelect.classList.add('opacity-70', 'cursor-not-allowed');
+            } else {
+                roleSelect.classList.remove('opacity-70', 'cursor-not-allowed');
+            }
+        }
+
+        if (passInput) {
+            passInput.value = '';
+            passInput.required = !isEdit;
+            passInput.placeholder = isEdit ? 'Password baru (opsional)...' : 'Ketik password...';
+        }
+        if (passHint) {
+            if (isEdit) passHint.classList.remove('hidden');
+            else passHint.classList.add('hidden');
+        }
+
         if (modal) {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -5794,13 +5867,15 @@
         var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
         var originalText = submitBtn ? submitBtn.innerHTML : "";
 
+        var origUsername = document.getElementById('form-user-original') ? document.getElementById('form-user-original').value.trim() : "";
         var payload = {
+            originalUsername: origUsername,
             username: document.getElementById('form-user-name') ? document.getElementById('form-user-name').value.trim() : "",
             password: document.getElementById('form-user-pass') ? document.getElementById('form-user-pass').value.trim() : "",
             role: document.getElementById('form-user-role') ? document.getElementById('form-user-role').value : "viewer"
         };
 
-        if (!payload.username || !payload.password) {
+        if (!payload.username || (!origUsername && !payload.password)) {
             showToast("Username dan Password wajib diisi!", "error");
             return;
         }
@@ -5809,7 +5884,7 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyimpan...';
         }
-        showToast("Menyimpan pengguna...", "info");
+        showToast(origUsername ? "Memperbarui data pengguna..." : "Menyimpan pengguna...", "info");
 
         callBackend('saveUser', null, payload, function (res) {
             if (submitBtn) {

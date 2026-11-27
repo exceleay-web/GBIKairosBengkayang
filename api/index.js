@@ -677,25 +677,74 @@ async function handleAction(action, params, postData, sessionUser) {
 
     case 'saveUser': {
       const p = postData || params;
+      const origUser = String(p.originalUsername || '').trim();
       const cleanUser = String(p.username || '').trim();
       const cleanPass = String(p.password || '').trim();
       const cleanRole = String(p.role || 'viewer').trim().toLowerCase();
-      if (!cleanUser || !cleanPass) throw new Error('Username dan Password wajib diisi.');
 
-      const { data: existing } = await supabase.from('users').select('username').ilike('username', cleanUser).maybeSingle();
-      const targetUsername = existing ? existing.username : cleanUser;
-      const { error } = await supabase.from('users').upsert({
-        username: targetUsername,
+      if (!cleanUser) throw new Error('Username wajib diisi.');
+
+      if (origUser) {
+        const { data: existing, error: findErr } = await supabase
+          .from('users')
+          .select('username, password, role')
+          .ilike('username', origUser)
+          .maybeSingle();
+        if (findErr) throw new Error(findErr.message);
+        if (!existing) throw new Error('Pengguna asal tidak ditemukan.');
+
+        const isMasterAdmin = existing.username.toLowerCase() === 'admin';
+        const finalUsername = isMasterAdmin ? existing.username : cleanUser;
+        const finalRole = isMasterAdmin ? 'admin' : cleanRole;
+        const finalPassword = cleanPass ? hashPassword(cleanPass) : existing.password;
+
+        if (!isMasterAdmin && finalUsername.toLowerCase() !== existing.username.toLowerCase()) {
+          const { data: conflict } = await supabase
+            .from('users')
+            .select('username')
+            .ilike('username', finalUsername)
+            .maybeSingle();
+          if (conflict) throw new Error(`Username '${finalUsername}' sudah digunakan akun lain.`);
+        }
+
+        const { error: updErr } = await supabase
+          .from('users')
+          .update({
+            username: finalUsername,
+            password: finalPassword,
+            role: finalRole
+          })
+          .eq('username', existing.username);
+        if (updErr) throw new Error(updErr.message);
+
+        const dbVersion = await incrementDbVersion(supabase);
+        return {
+          success: true,
+          message: `Pengguna '${finalUsername}' berhasil diperbarui!`,
+          user: { username: finalUsername, role: finalRole },
+          dbVersion
+        };
+      }
+
+      if (!cleanPass) throw new Error('Username dan Password wajib diisi.');
+
+      const { data: duplicate } = await supabase.from('users').select('username').ilike('username', cleanUser).maybeSingle();
+      if (duplicate) {
+        throw new Error(`Username '${duplicate.username}' sudah terdaftar. Gunakan tombol Edit untuk mengubah akun.`);
+      }
+
+      const { error: insErr } = await supabase.from('users').insert({
+        username: cleanUser,
         password: hashPassword(cleanPass),
         role: cleanRole
-      }, { onConflict: 'username' });
-      if (error) throw new Error(error.message);
+      });
+      if (insErr) throw new Error(insErr.message);
 
       const dbVersion = await incrementDbVersion(supabase);
       return {
         success: true,
-        message: existing ? `Pengguna '${targetUsername}' berhasil diperbarui!` : `Pengguna baru '${targetUsername}' sukses ditambahkan!`,
-        user: { username: targetUsername, role: cleanRole },
+        message: `Pengguna baru '${cleanUser}' sukses ditambahkan!`,
+        user: { username: cleanUser, role: cleanRole },
         dbVersion
       };
     }
