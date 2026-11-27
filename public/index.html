@@ -4373,14 +4373,16 @@
             var html = '<td class="p-2.5 font-bold text-slate-800 dark:text-slate-200">' + item.label + '</td>';
 
             roles.forEach(function (role) {
-                var isChecked = currentRbacMatrix[key] && currentRbacMatrix[key][role] === true;
-                var isDisabled = (role === 'admin' && key === 'canSystemSettings');
+                var isLockedAdminSys = (role === 'admin' && key === 'canSystemSettings');
+                var isLockedViewer = (role === 'viewer');
+                var isChecked = isLockedViewer ? false : (currentRbacMatrix[key] && currentRbacMatrix[key][role] === true);
+                var isDisabled = isLockedAdminSys || isLockedViewer;
 
                 html += '<td class="p-2.5 text-center">' +
                     '<input type="checkbox" name="rbac_' + key + '_' + role + '" ' +
                     (isChecked ? 'checked ' : '') +
                     (isDisabled ? 'disabled ' : '') +
-                    'class="rounded bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-brand focus:ring-brand w-4 h-4 cursor-pointer">' +
+                    'class="rounded bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-800 text-brand focus:ring-brand w-4 h-4 ' + (isDisabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer') + '">' +
                     '</td>';
             });
 
@@ -4408,6 +4410,8 @@
                 var input = document.querySelector('input[name="rbac_' + key + '_' + role + '"]');
                 if (role === 'admin' && key === 'canSystemSettings') {
                     newMatrix[key][role] = true;
+                } else if (role === 'viewer') {
+                    newMatrix[key][role] = false;
                 } else if (input) {
                     newMatrix[key][role] = input.checked;
                 } else {
@@ -8801,10 +8805,31 @@
             }
         }
 
-        var isSessionActive = safeGetStorage('gbi_session_active') === 'true' && Boolean(safeGetStorage('gbi_session_token'));
+        var rawToken = safeGetStorage('gbi_session_token');
+        var isSessionActive = safeGetStorage('gbi_session_active') === 'true' && Boolean(rawToken);
         if (isSessionActive) {
             currentUserRole = safeGetStorage('gbi_session_role') || 'viewer';
             currentUsername = safeGetStorage('gbi_session_user') || 'admin';
+            try {
+                var tokParts = rawToken.split('.');
+                if (tokParts.length === 2) {
+                    var b64 = tokParts[0].replace(/-/g, '+').replace(/_/g, '/');
+                    while (b64.length % 4) b64 += '=';
+                    var tokPayload = JSON.parse(atob(b64));
+                    if (tokPayload && tokPayload.exp && Date.now() > tokPayload.exp) {
+                        isSessionActive = false;
+                        safeRemoveStorage('gbi_session_active');
+                        safeRemoveStorage('gbi_session_token');
+                    } else if (tokPayload && tokPayload.role) {
+                        currentUserRole = String(tokPayload.role).toLowerCase();
+                        currentUsername = String(tokPayload.user || currentUsername);
+                        safeSetStorage('gbi_session_role', currentUserRole);
+                        safeSetStorage('gbi_session_user', currentUsername);
+                    }
+                }
+            } catch (tokErr) { }
+        }
+        if (isSessionActive) {
             var savedRbac = safeGetStorage('gbi_session_rbac');
             if (savedRbac) {
                 try {
@@ -8814,6 +8839,12 @@
             var overlay = document.getElementById('login-overlay');
             if (overlay) overlay.classList.add('hidden');
         }
+
+        window.addEventListener('storage', function (ev) {
+            if (ev && ev.key === 'gbi_session_token') {
+                window.location.reload();
+            }
+        });
 
         initTheme();
         setupMobileSwipeListeners();

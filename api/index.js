@@ -694,10 +694,20 @@ async function handleAction(action, params, postData, sessionUser) {
 
     case 'saveRbacMatrix': {
       const matrixBody = (postData && postData.matrix) ? postData.matrix : (postData || params);
-      const { error } = await supabase.from('pengaturan').upsert({ key: 'RBAC_MATRIX', value: JSON.stringify(matrixBody) }, { onConflict: 'key' });
+      const sanitizedMatrix = {};
+      Object.keys(DEFAULT_RBAC_MATRIX).forEach((k) => {
+        const src = (matrixBody && matrixBody[k]) ? matrixBody[k] : DEFAULT_RBAC_MATRIX[k];
+        sanitizedMatrix[k] = {
+          admin: k === 'canSystemSettings' ? true : Boolean(src.admin),
+          operator: Boolean(src.operator),
+          wl: Boolean(src.wl),
+          viewer: false
+        };
+      });
+      const { error } = await supabase.from('pengaturan').upsert({ key: 'RBAC_MATRIX', value: JSON.stringify(sanitizedMatrix) }, { onConflict: 'key' });
       if (error) throw new Error(error.message);
       const dbVersion = await incrementDbVersion(supabase);
-      return { success: true, message: 'Matriks Hak Akses (RBAC Matrix) berhasil disimpan!', rbacMatrix: matrixBody, dbVersion };
+      return { success: true, message: 'Matriks Hak Akses (RBAC Matrix) berhasil disimpan!', rbacMatrix: sanitizedMatrix, dbVersion };
     }
 
     case 'getUsers': {
